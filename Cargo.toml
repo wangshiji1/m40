@@ -1,0 +1,32 @@
+[package]
+name = "k8sops"
+version = "0.1.0"
+edition = "2021"
+description = "Kubernetes 集群运维审计 CLI 工具"
+license = "MIT"
+
+[[bin]]
+name = "k8sops"
+path = "src/main.rs"
+
+[dependencies]
+clap = { version = "4.5", features = ["derive"] }
+tokio = { version = "1", features = ["full"] }
+kube = { version = "0.95", default-features = false, features = ["client", "runtime", "config", "rustls-tls"] }
+k8s-openapi = { version = "0.23", features = ["latest"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+serde_yaml = "0.9"
+anyhow = "1"
+thiserror = "1"
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter"] }
+chrono = { version = "0.4", features = ["serde"] }
+regex = "1"
+futures = "0.3"
+colored = "2"
+text-trees = "0.4"
+
+[profile.release]
+opt-level = 3
+lto = true
